@@ -39,7 +39,7 @@ export default function Home() {
 
           {/* Right - 3D Phone Mockup */}
           <div className="relative block">
-            <Image
+            {/* <Image
               src="/3d-react.png"
               // src="/hero.gif"
               alt="react meetup"
@@ -47,8 +47,8 @@ export default function Home() {
               height={700}
               className="w-full h-auto"
               priority
-            />
-            {/* <video
+            /> */}
+            <video
               width="100%"
               height="100%"
               loop
@@ -65,7 +65,7 @@ export default function Home() {
                 src="https://cdn.lu.ma/landing/phone-dark.webm"
                 type="video/webm"
               />
-            </video> */}
+            </video>
           </div>
         </div>
       </section>
