@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ConvexClientProvider } from "./ConvexClientProvider";
  import { dark } from '@clerk/ui/themes'
+import { Toaster } from "@/components/ui/sonner";
 
 
 export const metadata = {
@@ -32,8 +33,9 @@ export default function RootLayout({ children }) {
 
             <div className="relative z-10 min-h-[70vh]"> {children}</div>
             <footer className="border-t border-gray-800/50 py-8 px-6 max-w-7xl mx-auto">
-              <div className="text-sm text-gray-400"> Gulab Jamun</div>
+              <div className="text-sm text-gray-400"> Made with ❤️ by Rishu</div>
             </footer>
+            <Toaster richColors/>
         </main>
         </ConvexClientProvider>
         </ClerkProvider>
