@@ -69,10 +69,22 @@ const Header = () => {
                 </Button>
 
               <Authenticated>
-                <Button size="sm" asChild className="flex gap-2 mr-4">
-                  <Link href="/create-event">
-                    <Plus className="w-4 h-4" />
-                    <span className="hidden sm:inline">Create Event</span>
+                <Button
+                  size="sm"
+                  asChild
+                  className="mr-4 rounded-xl px-3 sm:px-4"
+                >
+                  <Link
+                    href="/create-event"
+                    className="flex items-center justify-center sm:justify-start w-full"
+                  >
+                    {/* ICON (always visible) */}
+                    <Plus className="w-5 h-5" />
+
+                    {/* TEXT (only desktop) */}
+                    <span className="hidden sm:inline ml-2 font-semibold">
+                      Create Event
+                    </span>
                   </Link>
                 </Button>
 

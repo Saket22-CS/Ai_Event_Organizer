@@ -5,6 +5,15 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { ConvexClientProvider } from "./ConvexClientProvider";
  import { dark } from '@clerk/ui/themes'
 import { Toaster } from "@/components/ui/sonner";
+import Footer from "@/components/footer";
+import { Poppins} from "next/font/google";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+});
+
 
 
 export const metadata = {
@@ -15,7 +24,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="bg-linear-to-br from-gray-950 via-zinc-900 to-stone-900 text-white">
+      <body className={`${poppins.className} bg-linear-to-br from-gray-950 via-zinc-900 to-stone-900 text-white`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -32,11 +41,9 @@ export default function RootLayout({ children }) {
             </div>
 
             <div className="relative z-10 min-h-[70vh]"> {children}</div>
-            <footer className="border-t border-gray-800/50 py-8 px-6 max-w-7xl mx-auto">
-              <div className="text-sm text-gray-400"> Made with ❤️ by Rishu</div>
-            </footer>
-            <Toaster richColors/>
+            <Footer />
         </main>
+        <Toaster position="top-center" richColors/>
         </ConvexClientProvider>
         </ClerkProvider>
         </ThemeProvider>
