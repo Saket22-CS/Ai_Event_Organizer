@@ -284,6 +284,20 @@ const CreateEventPage = () => {
                     }
                   />
                 ))}
+                {hasPro && (
+                  <div className="mt-4 space-y-1">
+                    <Label className="text-xs text-muted-foreground">
+                      Pick custom color
+                    </Label>
+
+                    <input
+                      type="color"
+                      value={themeColor}
+                      onChange={(e) => setValue("themeColor", e.target.value)}
+                      className="w-14 h-10 cursor-pointer rounded-md border border-gray-300"
+                    />
+                  </div>
+                )}
                 {!hasPro && (
                   <button
                     type="button"
@@ -405,7 +419,21 @@ const CreateEventPage = () => {
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select category" />
+                      <SelectValue asChild>
+                        <span className="flex items-center gap-2">
+                          {(() => {
+                            const selected = CATEGORIES.find((c) => c.id === field.value);
+                            return selected ? (
+                              <>
+                                {selected.icon}
+                                {selected.label}
+                              </>
+                            ) : (
+                              "Select category"
+                            );
+                          })()}
+                        </span>
+                      </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
                       {CATEGORIES.map((cat) => (
